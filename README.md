@@ -368,3 +368,29 @@ Pritish Talwar
 Computer Science and Engineering
 
 GitHub: https://github.com/Pritishtalwar
+
+
+## Live Deployment
+
+| Service | URL |
+|---|---|
+| Live Application | https://signal-clone-8eqr-livid.vercel.app/ |
+| Backend API | https://signal-clone-backend-5j39.onrender.com |
+| Swagger Documentation | https://signal-clone-backend-5j39.onrender.com/docs |
+
+### Demo Credentials
+
+- Username: demo
+- OTP: 123456
+- Second demo account: aarav
+
+### Hosting
+
+- Frontend: Vercel
+- Backend: Render
+- Database: SQLite
+
+The backend uses Render's free hosting tier.
+Cold starts may cause initial request delays.
+SQLite data may reset after instance restarts or redeployments.
+
