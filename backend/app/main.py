@@ -65,3 +65,8 @@ app.include_router(conversations.router)
 from app.routers import realtime
 
 app.include_router(realtime.router)
+
+
+from app.routers import attachments
+
+app.include_router(attachments.router)

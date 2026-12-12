@@ -10,6 +10,8 @@ import {
 
 import type { Conversation, Message, User } from "../../types";
 import Avatar from "../ui/Avatar";
+import AttachmentView from "./AttachmentView";
+import { uploadAttachment } from "../../lib/attachments";
 
 interface Props {
   conversation: Conversation | null;
@@ -58,6 +60,8 @@ export default function ChatWindow({
   onBack, onOlder, onPlaceholder
 }: Props) {
   const [draft, setDraft] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [reply, setReply] = useState<Message | null>(null);
   const [emojiOpen, setEmojiOpen] = useState(false);
   const [reactionFor, setReactionFor] = useState<number | null>(null);
@@ -80,6 +84,24 @@ export default function ChatWindow({
       if (typingTimer.current) clearTimeout(typingTimer.current);
     };
   }, []);
+
+  async function handleAttachment(file?: File) {
+    if (!file || !conversation) return;
+
+    setUploading(true);
+
+    try {
+      await uploadAttachment(conversation.id, file);
+      onPlaceholder("Attachment sent");
+    } catch (error) {
+      onPlaceholder(
+        error instanceof Error ? error.message : "Upload failed"
+      );
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  }
 
   function submit() {
     if (!draft.trim()) return;
@@ -215,7 +237,14 @@ export default function ChatWindow({
                       </div>
                     )}
 
-                    <div className="message-content">{message.content}</div>
+                    {message.attachment_url ? (
+                      <AttachmentView
+                        message={message}
+                        onError={onPlaceholder}
+                      />
+                    ) : (
+                      <div className="message-content">{message.content}</div>
+                    )}
 
                     <div className="message-meta">
                       <time>{time(message.created_at)}</time>
@@ -286,8 +315,21 @@ export default function ChatWindow({
         )}
 
         <div className="composer-row">
-          <button className="icon-btn attach-btn" title="Attachments"
-            onClick={() => onPlaceholder("File attachments — coming soon")}><Plus size={25} /></button>
+          <input
+            ref={fileRef}
+            type="file"
+            hidden
+            onChange={e => handleAttachment(e.target.files?.[0])}
+          />
+
+          <button
+            className="icon-btn attach-btn"
+            title="Send attachment"
+            disabled={uploading || !connected}
+            onClick={() => fileRef.current?.click()}
+          >
+            <Plus size={25} className={uploading ? "spin" : ""} />
+          </button>
 
           <div className="composer-input">
             <textarea

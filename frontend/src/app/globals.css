@@ -571,3 +571,86 @@ h1, h2, h3, p { margin: 0; }
   .onboarding { padding: 14px; }
   .modal-overlay { padding: 10px; }
 }
+
+
+/* Message attachments */
+
+.attachment-card {
+  min-width: 180px;
+  max-width: 320px;
+  overflow: hidden;
+}
+
+.attachment-image {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 11px;
+  margin-bottom: 8px;
+}
+
+.attachment-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.attachment-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #8882;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.own .attachment-icon {
+  background: #ffffff26;
+}
+
+.attachment-name {
+  min-width: 0;
+  flex: 1;
+}
+
+.attachment-name strong {
+  display: block;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-name small {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: .75;
+}
+
+.attachment-download {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.attachment-download:hover {
+  background: #8883;
+}
+
+.own .attachment-download:hover {
+  background: #ffffff26;
+}
+
+@media (max-width: 700px) {
+  .attachment-card {
+    min-width: 140px;
+    max-width: 240px;
+  }
+}

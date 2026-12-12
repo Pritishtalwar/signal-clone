@@ -185,3 +185,23 @@ class LoginSession(Base):
     created_at = Column(DateTime, default=utc_now)
     expires_at = Column(DateTime, nullable=False)
     revoked_at = Column(DateTime, nullable=True)
+
+
+from sqlalchemy import LargeBinary
+
+
+class MessageAttachment(Base):
+    __tablename__ = "message_attachments"
+
+    message_id = Column(
+        Integer,
+        ForeignKey("messages.id"),
+        primary_key=True
+    )
+
+    filename = Column(String(255), nullable=False)
+    mime_type = Column(String(100), nullable=False)
+    size = Column(Integer, nullable=False)
+    data = Column(LargeBinary, nullable=False)
+
+    created_at = Column(DateTime, default=utc_now)
