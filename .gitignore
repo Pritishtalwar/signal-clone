@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Next.js
+node_modules/
+.next/
+out/
+.vercel/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+backend/uploads/
+
+# Miscellaneous
+*.log
+.DS_Store
+Thumbs.db
