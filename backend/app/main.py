@@ -60,3 +60,8 @@ from app.routers import contacts, conversations
 
 app.include_router(contacts.router)
 app.include_router(conversations.router)
+
+
+from app.routers import realtime
+
+app.include_router(realtime.router)
