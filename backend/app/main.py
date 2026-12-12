@@ -54,3 +54,9 @@ def health():
 from app.routers import auth
 
 app.include_router(auth.router)
+
+
+from app.routers import contacts, conversations
+
+app.include_router(contacts.router)
+app.include_router(conversations.router)
